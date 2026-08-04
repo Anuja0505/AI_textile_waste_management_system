@@ -91,17 +91,11 @@ function Register() {
       >
               {/* Header */}
         <div className="text-center">
-          <h2
-            className="text-3xl font-bold"
-            style={{ color: "var(--text-primary)" }}
-          >
+          <h2 className="text-2xl font-extrabold tracking-tight text-text-primary">
             Create Account
           </h2>
 
-          <p
-            className="mt-2"
-            style={{ color: "var(--text-secondary)" }}
-          >
+          <p className="mt-1.5 text-sm text-text-secondary">
             Join the AI Textile Waste Intelligence Platform
           </p>
         </div>
@@ -122,8 +116,8 @@ function Register() {
           id="email"
           name="email"
           type="email"
-          label="Email"
-          placeholder="Enter your email"
+          label="Email Address"
+          placeholder="name@company.com"
           autoComplete="email"
           value={formData.email}
           onChange={handleChange}
@@ -131,17 +125,13 @@ function Register() {
         />
 
         {/* Role */}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 w-full">
           <label
             htmlFor="role"
-            className="text-sm font-medium"
-            style={{ color: "var(--text-primary)" }}
+            className="text-sm font-medium text-text-primary"
           >
             Role
-            <span
-              className="ml-1"
-              style={{ color: "var(--danger)" }}
-            >
+            <span className="ml-1 text-danger">
               *
             </span>
           </label>
@@ -152,12 +142,7 @@ function Register() {
             value={formData.role}
             onChange={handleChange}
             required
-            className="w-full rounded-xl px-4 py-3 outline-none"
-            style={{
-              border: "1px solid var(--border)",
-              background: "var(--surface)",
-              color: "var(--text-primary)",
-            }}
+            className="w-full rounded-xl border border-border-custom bg-surface text-text-primary px-4 py-3 outline-none shadow-sm focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-300 text-sm cursor-pointer"
           >
             <option value="">Select your role</option>
             <option value="administrator">Administrator</option>
@@ -193,13 +178,7 @@ function Register() {
 
         {/* Error Message */}
         {error && (
-          <div
-            className="rounded-lg px-4 py-3 text-sm font-medium"
-            style={{
-              background: "#FEE2E2",
-              color: "#B91C1C",
-            }}
-          >
+          <div className="rounded-xl px-4 py-3 text-sm font-semibold bg-danger/10 text-danger border border-danger/20 animate-pulse">
             {error}
           </div>
         )}
@@ -208,20 +187,20 @@ function Register() {
         <Button
           type="submit"
           disabled={loading}
+          className="w-full py-3.5 bg-gradient-to-r from-primary to-secondary hover:from-primary-light hover:to-primary text-white font-bold rounded-xl shadow-md shadow-primary/10 hover:shadow-primary/20 hover:scale-[1.01] active:scale-[0.99] transition-all duration-200"
         >
           {loading ? "Creating Account..." : "Create Account"}
         </Button>
 
         {/* Login Link */}
         <div className="text-center text-sm">
-          <span style={{ color: "var(--text-secondary)" }}>
+          <span className="text-text-secondary">
             Already have an account?
           </span>
 
           <Link
             to="/login"
-            className="ml-2 font-semibold"
-            style={{ color: "var(--primary)" }}
+            className="ml-2 font-bold text-primary hover:text-primary-dark transition-colors"
           >
             Login
           </Link>

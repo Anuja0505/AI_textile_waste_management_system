@@ -5,6 +5,7 @@ from app.config.database import db
 from app.routes.users import router as users_router
 from app.routes.inventory import router as inventory_router
 from app.api.predict import router as predict_router
+from app.api.recommendation import router as recommendation_router
 
 app = FastAPI(
     title="AI Textile Waste Intelligence Platform API",
@@ -16,6 +17,7 @@ app.include_router(inventory_router)
 app.include_router(auth_router)
 app.include_router(users_router)
 app.include_router(predict_router)
+app.include_router(recommendation_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[

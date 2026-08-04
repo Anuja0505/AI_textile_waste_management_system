@@ -79,9 +79,10 @@ function InventoryForm({
         required
       />
 
-      <div className="col-span-2 flex justify-end gap-4 mt-4">
+      <div className="col-span-2 flex justify-end gap-4 mt-6 pt-4 border-t border-border-custom">
         <Button
           type="button"
+          variant="outline"
           onClick={onCancel}
         >
           Cancel

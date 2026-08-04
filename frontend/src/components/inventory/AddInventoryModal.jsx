@@ -52,24 +52,24 @@ function AddInventoryModal({ open, onClose, onSubmit }) {
   if (!open) return null;
 
   return (
-<div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-  <div className="bg-white rounded-2xl w-full max-w-2xl p-8">
+    <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+      <div className="bg-surface border border-border-custom rounded-2xl w-full max-w-2xl p-6 md:p-8 shadow-xl text-left">
 
-    <h2 className="text-2xl font-bold mb-6">
-      Add Inventory
-    </h2>
+        <h2 className="text-xl font-extrabold text-text-primary mb-6">
+          Add Inventory Item
+        </h2>
 
-    <InventoryForm
-      formData={formData}
-      onChange={handleChange}
-      onSubmit={handleSubmit}
-      onCancel={onClose}
-      submitText="Add Inventory"
-    />
+        <InventoryForm
+          formData={formData}
+          onChange={handleChange}
+          onSubmit={handleSubmit}
+          onCancel={onClose}
+          submitText="Add Inventory"
+        />
 
-  </div>
+      </div>
 
-</div>
+    </div>
   );
 }
 

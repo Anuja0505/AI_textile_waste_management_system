@@ -23,16 +23,12 @@ function Input({
       {label && (
         <label
           htmlFor={id}
-          className="text-sm font-medium"
-          style={{ color: "var(--text-primary)" }}
+          className="text-sm font-medium text-text-primary"
         >
           {label}
 
           {required && (
-            <span
-              className="ml-1"
-              style={{ color: "var(--danger)" }}
-            >
+            <span className="ml-1 text-danger">
               *
             </span>
           )}
@@ -43,10 +39,7 @@ function Input({
       <div className="relative">
         {/* Left Icon */}
         {leftIcon && (
-          <div
-            className="absolute left-4 top-1/2 -translate-y-1/2"
-            style={{ color: "var(--text-secondary)" }}
-          >
+          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary">
             {leftIcon}
           </div>
         )}
@@ -74,8 +67,7 @@ function Input({
         {rightIcon && (
           <button
             type="button"
-            className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer"
-            style={{ color: "var(--text-secondary)" }}
+            className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-text-secondary"
           >
             {rightIcon}
           </button>
@@ -84,20 +76,14 @@ function Input({
 
       {/* Helper Text */}
       {!error && helperText && (
-        <p
-          className="text-xs"
-          style={{ color: "var(--text-secondary)" }}
-        >
+        <p className="text-xs text-text-secondary">
           {helperText}
         </p>
       )}
 
       {/* Error */}
       {error && (
-        <p
-          className="text-xs font-medium"
-          style={{ color: "var(--danger)" }}
-        >
+        <p className="text-xs font-medium text-danger">
           {error}
         </p>
       )}

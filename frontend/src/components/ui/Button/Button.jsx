@@ -1,27 +1,11 @@
 import { buttonVariants } from "./buttonVariants";
+import clsx from "clsx";
 
-const styles = {
-  primary: {
-    background: "var(--primary)",
-    color: "#fff",
-  },
-
-  secondary: {
-    background: "var(--surface)",
-    color: "var(--primary)",
-    border: "1px solid var(--primary)",
-  },
-
-  outline: {
-    background: "transparent",
-    color: "var(--text-primary)",
-    border: "1px solid var(--border)",
-  },
-
-  danger: {
-    background: "var(--danger)",
-    color: "#fff",
-  },
+const variantStyles = {
+  primary: "bg-primary hover:bg-primary-light text-white shadow-sm shadow-primary/20",
+  secondary: "bg-surface hover:bg-background text-primary border border-primary shadow-sm",
+  outline: "bg-transparent hover:bg-background text-text-primary border border-border-custom",
+  danger: "bg-danger hover:bg-red-500 text-white shadow-sm shadow-danger/20",
 };
 
 function Button({
@@ -31,17 +15,25 @@ function Button({
   disabled = false,
   loading = false,
   onClick,
+  className,
+  type = "button",
+  ...props
 }) {
   return (
     <button
+      type={type}
       disabled={disabled || loading}
       onClick={onClick}
-      className={buttonVariants({
-        variant,
-        size,
-        disabled,
-      })}
-      style={styles[variant]}
+      className={clsx(
+        buttonVariants({
+          variant,
+          size,
+          disabled,
+        }),
+        variantStyles[variant],
+        className
+      )}
+      {...props}
     >
       {loading ? "Loading..." : children}
     </button>

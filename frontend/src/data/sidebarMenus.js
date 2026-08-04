@@ -37,6 +37,11 @@ export const sidebarMenus = {
       path: "/fabric-analysis",
     },
     {
+      label: "Reports",
+      icon: ClipboardList,
+      path: "/reports",
+    },
+    {
       label: "Settings",
       icon: Settings,
       path: "/settings",

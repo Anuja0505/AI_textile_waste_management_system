@@ -15,21 +15,16 @@ function ChartCard({
   return (
     <div
       className="
-        bg-[var(--surface)]
+        bg-surface
         border
+        border-border-custom
         rounded-2xl
         p-6
+        shadow-sm
+        text-left
       "
-      style={{
-        borderColor: "var(--border)",
-      }}
     >
-      <h2
-        className="text-xl font-semibold mb-6"
-        style={{
-          color: "var(--text-primary)",
-        }}
-      >
+      <h2 className="text-lg font-bold text-text-primary mb-6">
         {title}
       </h2>
 
@@ -39,19 +34,21 @@ function ChartCard({
       >
         <LineChart data={data}>
 
-          <CartesianGrid strokeDasharray="3 3" />
+          <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
 
-          <XAxis dataKey="month" />
+          <XAxis dataKey="month" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
 
-          <YAxis />
+          <YAxis stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
 
-          <Tooltip />
+          <Tooltip contentStyle={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }} />
 
           <Line
             type="monotone"
             dataKey="waste"
-            stroke="#3A8D6A"
+            stroke="#10b981"
             strokeWidth={3}
+            dot={{ stroke: '#10b981', strokeWidth: 2, r: 4, fill: '#fff' }}
+            activeDot={{ r: 6, strokeWidth: 0, fill: '#10b981' }}
           />
 
         </LineChart>

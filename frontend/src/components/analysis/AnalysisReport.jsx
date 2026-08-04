@@ -5,31 +5,16 @@ import {
   Download,
 } from "lucide-react";
 import { generatePDF } from "@/utils/pdfGenerator";
+import Button from "@/components/ui/Button";
 
 function InfoCard({ title, value }) {
   return (
-    <div
-      className="rounded-xl border p-4"
-      style={{
-        borderColor: "var(--border)",
-        background: "var(--background)",
-      }}
-    >
-      <p
-        className="text-sm mb-1"
-        style={{
-          color: "var(--text-secondary)",
-        }}
-      >
+    <div className="rounded-xl border border-border-custom bg-slate-50/50 p-4 text-left">
+      <p className="text-[10px] font-bold text-text-secondary uppercase tracking-wider">
         {title}
       </p>
 
-      <h3
-        className="font-semibold text-lg"
-        style={{
-          color: "var(--text-primary)",
-        }}
-      >
+      <h3 className="font-extrabold text-base text-text-primary mt-1.5 leading-tight">
         {value}
       </h3>
     </div>
@@ -37,17 +22,17 @@ function InfoCard({ title, value }) {
 }
 
 function ConfidenceBadge({ confidence }) {
-  let bg = "bg-red-100 text-red-700";
+  let badgeClass = "bg-red-50 text-danger border border-red-200/50";
 
   if (confidence >= 95) {
-    bg = "bg-green-100 text-green-700";
+    badgeClass = "bg-emerald-50 text-emerald-700 border border-emerald-200/50";
   } else if (confidence >= 80) {
-    bg = "bg-yellow-100 text-yellow-700";
+    badgeClass = "bg-amber-50 text-amber-700 border border-amber-200/50";
   }
 
   return (
     <span
-      className={`px-4 py-2 rounded-full font-semibold text-sm ${bg}`}
+      className={`px-3 py-1 rounded-full font-bold text-xs border ${badgeClass}`}
     >
       {confidence.toFixed(2)}%
     </span>
@@ -63,58 +48,30 @@ function AnalysisReport({
 
       <div>
 
-        <div className="flex justify-between items-center">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
 
-    <div>
+          <div>
+            <h2 className="text-xl font-bold text-text-primary">
+              AI Analysis Report
+            </h2>
 
-        <h2
-            className="text-2xl font-bold"
-            style={{
-                color: "var(--text-primary)",
-            }}
-        >
-            AI Analysis Report
-        </h2>
+            <p className="text-xs font-semibold text-text-secondary mt-1">
+              Image {imageNumber}
+            </p>
+          </div>
 
-        <p
-            className="text-sm mt-1"
-            style={{
-                color: "var(--text-secondary)",
-            }}
-        >
-            Image {imageNumber}
-        </p>
+          <Button
+            onClick={() => generatePDF(result, imageNumber)}
+            variant="outline"
+            className="flex items-center justify-center gap-2 border-primary text-primary hover:bg-primary/5 py-2.5 px-4 text-xs font-bold shadow-sm cursor-pointer shrink-0"
+          >
+            <Download size={14} />
+            Download PDF
+          </Button>
 
-    </div>
+        </div>
 
-    <button
-        onClick={() => generatePDF(result, imageNumber)}
-        className="
-            flex
-            items-center
-            gap-2
-            bg-green-600
-            hover:bg-green-700
-            text-white
-            px-4
-            py-2
-            rounded-lg
-        "
-    >
-        <Download size={18} />
-
-        Download PDF
-
-    </button>
-
-</div>
-
-        <p
-          className="mt-2"
-          style={{
-            color: "var(--text-secondary)",
-          }}
-        >
+        <p className="text-xs text-text-secondary mt-2">
           Generated using AI-powered textile classification.
         </p>
 
@@ -127,40 +84,22 @@ function AnalysisReport({
           value={result.fabric_type}
         />
 
-        <div
-          className="rounded-xl border p-4"
-          style={{
-            borderColor: "var(--border)",
-            background: "var(--background)",
-          }}
-        >
-          <p
-            className="text-sm mb-2"
-            style={{
-              color: "var(--text-secondary)",
-            }}
-          >
+        <div className="rounded-xl border border-border-custom bg-slate-50/50 p-4 text-left">
+          <p className="text-[10px] font-bold text-text-secondary uppercase tracking-wider mb-2">
             Confidence
           </p>
 
           <ConfidenceBadge
             confidence={result.confidence}
           />
-          <p
-              className="text-xs mt-2"
-              style={{
-                  color: "var(--text-secondary)"
-              }}
-          >
-
-              {result.confidence >= 90
-                  ? "Very High Confidence"
-                  : result.confidence >= 70
-                  ? "High Confidence"
-                  : result.confidence >= 50
-                  ? "Moderate Confidence"
-                  : "Low Confidence"}
-
+          <p className="text-[10px] font-semibold text-text-secondary mt-2">
+            {result.confidence >= 90
+              ? "Very High Confidence"
+              : result.confidence >= 70
+              ? "High Confidence"
+              : result.confidence >= 50
+              ? "Moderate Confidence"
+              : "Low Confidence"}
           </p>
         </div>
 
@@ -186,83 +125,49 @@ function AnalysisReport({
 
       </div>
 
-      <div
-        className="rounded-xl border p-5"
-        style={{
-          borderColor: "var(--border)",
-        }}
-      >
+      <div className="rounded-xl border border-border-custom p-5 text-left bg-white">
         <div className="flex items-center gap-2 mb-4">
-
           <Recycle
-            size={20}
-            className="text-green-600"
+            size={18}
+            className="text-primary"
           />
 
-          <h3
-            className="font-semibold text-lg"
-            style={{
-              color: "var(--text-primary)",
-            }}
-          >
+          <h3 className="font-bold text-sm text-text-primary uppercase tracking-wide">
             Recommended Products
           </h3>
-
         </div>
 
         <div className="space-y-3">
-
           {(result.recommended_products || []).map((item, index) => (
             <div
               key={index}
-              className="flex items-center gap-3"
+              className="flex items-center gap-2.5 text-sm text-text-primary font-medium"
             >
               <CheckCircle2
-                size={18}
-                className="text-green-600"
+                size={16}
+                className="text-primary shrink-0"
               />
-
               <span>{item}</span>
-
             </div>
           ))}
-
         </div>
-
       </div>
 
-      <div
-        className="rounded-xl border p-5"
-        style={{
-          borderColor: "var(--border)",
-        }}
-      >
+      <div className="rounded-xl border border-border-custom p-5 text-left bg-white">
         <div className="flex items-center gap-2 mb-3">
-
           <Leaf
-            size={20}
-            className="text-green-600"
+            size={18}
+            className="text-primary"
           />
 
-          <h3
-            className="font-semibold text-lg"
-            style={{
-              color: "var(--text-primary)",
-            }}
-          >
+          <h3 className="font-bold text-sm text-text-primary uppercase tracking-wide">
             Environmental Impact
           </h3>
-
         </div>
 
-        <p
-          style={{
-            color: "var(--text-secondary)",
-          }}
-        >
+        <p className="text-sm text-text-secondary leading-relaxed">
           {result.environmental_impact}
         </p>
-
       </div>
 
     </div>

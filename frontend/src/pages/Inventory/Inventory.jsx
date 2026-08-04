@@ -101,7 +101,10 @@ const handleDeleteClick = (item) => {
         onAdd={() => setShowModal(true)}
       />
       {loading ? (
-        <p className="mt-6">Loading inventory...</p>
+        <div className="p-12 text-center text-text-secondary font-medium mt-6 bg-surface border border-border-custom rounded-2xl">
+          <div className="w-8 h-8 border-4 border-slate-200 border-t-primary rounded-full animate-spin mx-auto mb-3" />
+          Loading inventory...
+        </div>
       ) : (
       <InventoryTable
         inventory={inventory}

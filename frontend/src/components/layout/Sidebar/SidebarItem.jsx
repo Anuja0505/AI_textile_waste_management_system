@@ -4,10 +4,12 @@ function SidebarItem({
   icon: Icon,
   label,
   to,
+  onClick,
 }) {
   return (
     <NavLink
       to={to}
+      onClick={onClick}
       className={({ isActive }) =>
         `
           flex

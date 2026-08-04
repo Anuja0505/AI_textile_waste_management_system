@@ -29,52 +29,53 @@ function QuickActions() {
     <div
       className="
         mt-8
-        bg-[var(--surface)]
+        bg-surface
         border
+        border-border-custom
         rounded-2xl
         p-6
+        shadow-sm
+        text-left
       "
-      style={{
-        borderColor: "var(--border)",
-      }}
     >
-      <h2
-        className="text-xl font-semibold mb-6"
-        style={{
-          color: "var(--text-primary)",
-        }}
-      >
+      <h2 className="text-lg font-bold text-text-primary mb-6">
         Quick Actions
       </h2>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-2 gap-4">
 
         {actions.map((action) => (
           <button
             key={action.title}
             className="
               border
-              rounded-xl
+              border-border-custom
+              rounded-2xl
               p-5
-              hover:bg-[var(--background)]
+              bg-white
+              hover:bg-slate-50
+              hover:border-primary/20
+              hover:shadow-sm
+              hover:scale-[1.02]
+              active:scale-[0.98]
               transition-all
+              duration-200
               flex
               flex-col
               items-center
+              justify-center
               gap-3
+              cursor-pointer
             "
-            style={{
-              borderColor: "var(--border)",
-            }}
           >
             <action.icon
-              size={28}
-              style={{
-                color: "var(--primary)",
-              }}
+              size={24}
+              className="text-primary"
             />
 
-            <span>{action.title}</span>
+            <span className="text-xs font-semibold text-text-primary text-center leading-tight">
+              {action.title}
+            </span>
           </button>
         ))}
 

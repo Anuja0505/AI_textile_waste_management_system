@@ -7,49 +7,33 @@ function DashboardCard({
   return (
     <div
       className="
-    bg-[var(--surface)]
-    border
-    rounded-2xl
-    p-6
-    shadow-sm
-    hover:shadow-lg
-    hover:-translate-y-1
-    transition-all
-    duration-300
-"
-      style={{
-        borderColor: "var(--border)",
-      }}
+        bg-surface
+        border
+        border-border-custom
+        rounded-2xl
+        p-6
+        shadow-sm
+        hover:shadow-md
+        hover:-translate-y-0.5
+        transition-all
+        duration-300
+        text-left
+      "
     >
       <div className="flex items-start justify-between">
 
         <div>
 
-          <p
-            className="text-sm"
-            style={{
-              color: "var(--text-secondary)",
-            }}
-          >
+          <p className="text-sm font-semibold text-text-secondary tracking-wide uppercase">
             {title}
           </p>
 
-          <h2
-            className="text-3xl font-bold mt-2"
-            style={{
-              color: "var(--text-primary)",
-            }}
-          >
+          <h2 className="text-2xl md:text-3xl font-extrabold text-text-primary mt-2 tracking-tight">
             {value}
           </h2>
 
           {subtitle && (
-            <p
-              className="text-sm mt-2"
-              style={{
-                color: "var(--text-secondary)",
-              }}
-            >
+            <p className="text-xs text-text-secondary mt-1.5 font-medium">
               {subtitle}
             </p>
           )}
@@ -59,21 +43,19 @@ function DashboardCard({
         {Icon && (
           <div
             className="
-              w-14
-              h-14
+              w-12
+              h-12
               rounded-xl
               flex
               items-center
               justify-center
-              bg-[var(--background)]
+              bg-primary/5
+              border
+              border-primary/10
+              text-primary
             "
           >
-            <Icon
-              size={28}
-              style={{
-                color: "var(--primary)",
-              }}
-            />
+            <Icon size={24} />
           </div>
         )}
 

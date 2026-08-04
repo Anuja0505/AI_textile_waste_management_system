@@ -104,20 +104,14 @@ function Login() {
         className="space-y-6"
         onSubmit={handleSubmit}
         >
-              {/* Header */}
+        {/* Header */}
         <div className="text-center">
-          <h2
-            className="text-3xl font-bold"
-            style={{ color: "var(--text-primary)" }}
-          >
+          <h2 className="text-2xl font-extrabold tracking-tight text-text-primary">
             Welcome Back
           </h2>
 
-          <p
-            className="mt-2"
-            style={{ color: "var(--text-secondary)" }}
-          >
-            Sign in to your account
+          <p className="mt-1.5 text-sm text-text-secondary">
+            Sign in to access your workspace
           </p>
         </div>
 
@@ -126,8 +120,8 @@ function Login() {
           id="email"
           name="email"
           type="email"
-          label="Email"
-          placeholder="Enter your email"
+          label="Email Address"
+          placeholder="name@company.com"
           autoComplete="email"
           value={formData.email}
           onChange={handleChange}
@@ -149,15 +143,13 @@ function Login() {
         {/* Remember Me + Forgot Password */}
         <div className="flex items-center justify-between">
 
-          <label
-            className="flex items-center gap-2 text-sm"
-            style={{ color: "var(--text-secondary)" }}
-          >
+          <label className="flex items-center gap-2 text-sm text-text-secondary cursor-pointer select-none">
             <input
               type="checkbox"
               name="rememberMe"
               checked={formData.rememberMe}
               onChange={handleChange}
+              className="w-4 h-4 rounded border-border-custom text-primary focus:ring-primary/20 accent-primary cursor-pointer"
             />
 
             Remember Me
@@ -165,8 +157,7 @@ function Login() {
 
           <Link
             to="/forgot-password"
-            className="text-sm font-medium"
-            style={{ color: "var(--primary)" }}
+            className="text-sm font-semibold text-primary hover:text-primary-dark transition-colors"
           >
             Forgot Password?
           </Link>
@@ -175,13 +166,7 @@ function Login() {
 
         {/* Error Message */}
         {error && (
-          <div
-            className="rounded-lg px-4 py-3 text-sm font-medium"
-            style={{
-              background: "#FEE2E2",
-              color: "#B91C1C",
-            }}
-          >
+          <div className="rounded-xl px-4 py-3 text-sm font-semibold bg-danger/10 text-danger border border-danger/20 animate-pulse">
             {error}
           </div>
         )}
@@ -190,22 +175,20 @@ function Login() {
         <Button
           type="submit"
           disabled={loading}
+          className="w-full py-3.5 bg-gradient-to-r from-primary to-secondary hover:from-primary-light hover:to-primary text-white font-bold rounded-xl shadow-md shadow-primary/10 hover:shadow-primary/20 hover:scale-[1.01] active:scale-[0.99] transition-all duration-200"
         >
           {loading ? "Signing In..." : "Login"}
         </Button>
 
         {/* Register Link */}
         <div className="text-center text-sm">
-          <span
-            style={{ color: "var(--text-secondary)" }}
-          >
+          <span className="text-text-secondary">
             Don't have an account?
           </span>
 
           <Link
             to="/register"
-            className="ml-2 font-semibold"
-            style={{ color: "var(--primary)" }}
+            className="ml-2 font-bold text-primary hover:text-primary-dark transition-colors"
           >
             Register
           </Link>

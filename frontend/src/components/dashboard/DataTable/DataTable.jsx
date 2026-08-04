@@ -7,84 +7,82 @@ function DataTable({
     <div
       className="
         mt-8
-        bg-[var(--surface)]
+        bg-surface
         border
+        border-border-custom
         rounded-2xl
+        shadow-sm
         overflow-hidden
+        text-left
       "
-      style={{
-        borderColor: "var(--border)",
-      }}
     >
-      <div className="p-6 border-b"
-        style={{
-          borderColor: "var(--border)",
-        }}
-      >
-        <h2
-          className="text-xl font-semibold"
-          style={{
-            color: "var(--text-primary)",
-          }}
-        >
+      <div className="p-6 border-b border-border-custom">
+        <h2 className="text-lg font-bold text-text-primary">
           {title}
         </h2>
       </div>
 
-      <table className="w-full">
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[500px]">
 
-        <thead
-          className="bg-[var(--background)]"
-        >
-          <tr>
+          <thead className="bg-slate-50 text-text-secondary text-xs uppercase tracking-wider font-semibold border-b border-border-custom">
+            <tr>
 
-            {columns.map((column) => (
-              <th
-                key={column}
-                className="
-                  text-left
-                  px-6
-                  py-4
-                  font-semibold
-                "
-              >
-                {column}
-              </th>
-            ))}
-
-          </tr>
-        </thead>
-
-        <tbody>
-
-          {data.map((row, index) => (
-
-            <tr
-              key={index}
-              className="border-t"
-              style={{
-                borderColor: "var(--border)",
-              }}
-            >
-
-              {row.map((cell, i) => (
-
-                <td
-                  key={i}
-                  className="px-6 py-4"
+              {columns.map((column) => (
+                <th
+                  key={column}
+                  className="
+                    text-left
+                    px-6
+                    py-4
+                    font-bold
+                  "
                 >
-                  {cell}
-                </td>
-
+                  {column}
+                </th>
               ))}
 
             </tr>
+          </thead>
 
-          ))}
+          <tbody className="divide-y divide-border-custom text-sm text-text-primary">
 
-        </tbody>
+            {data.map((row, index) => (
 
-      </table>
+              <tr
+                key={index}
+                className="hover:bg-slate-50/50 transition-colors"
+              >
+
+                {row.map((cell, i) => (
+
+                  <td
+                    key={i}
+                    className="px-6 py-4"
+                  >
+                    {cell === "Active" ? (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/50">
+                        Active
+                      </span>
+                    ) : cell === "Pending" ? (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200/50">
+                        Pending
+                      </span>
+                    ) : (
+                      cell
+                    )}
+                  </td>
+
+                ))}
+
+              </tr>
+
+            ))}
+
+          </tbody>
+
+        </table>
+      </div>
 
     </div>
   );

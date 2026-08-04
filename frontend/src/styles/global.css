@@ -1,65 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-/* =====================================================
-   Design Tokens
-===================================================== */
+@theme {
+  --color-primary: #10b981;
+  --color-primary-light: #34d399;
+  --color-primary-dark: #059669;
+  --color-secondary: #0f766e;
+
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  --color-border-custom: #e2e8f0;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.1);
+
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --animate-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
 
 :root {
-  /* =========================
-     Brand Colors
-  ========================= */
-  --primary: #3a8d6a;
-  --primary-light: #5faf88;
+  --primary: #10b981;
+  --primary-light: #34d399;
   --secondary: #0f766e;
   --accent: #38bdf8;
 
-  /* =========================
-     Background Colors
-  ========================= */
-  --background: #f8faf9;
+  --background: #f8fafc;
   --surface: #ffffff;
 
-  /* =========================
-     Text Colors
-  ========================= */
-  --text-primary: #1f2937;
-  --text-secondary: #6b7280;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
 
-  /* =========================
-     Status Colors
-  ========================= */
-  --success: #16a34a;
+  --success: #10b981;
   --warning: #f59e0b;
-  --danger: #dc2626;
+  --danger: #ef4444;
 
-  /* =========================
-     Borders
-  ========================= */
-  --border: #d8e2dc;
+  --border: #e2e8f0;
 
-  /* =========================
-     Border Radius
-  ========================= */
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
 
-  /* =========================
-     Shadows
-  ========================= */
-  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.1);
 
-  /* =========================
-     Typography
-  ========================= */
-  --font-family: "Inter", sans-serif;
+  --font-family: "Plus Jakarta Sans", system-ui, sans-serif;
 
-  /* =========================
-     Animation
-  ========================= */
-  --transition: all 0.3s ease;
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* =====================================================

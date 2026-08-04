@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import SectionHeader from "@/components/dashboard/SectionHeader";
+import Button from "@/components/ui/Button";
 
 import ImageUploader from "@/components/analysis/ImageUploader";
 import LoadingSpinner from "@/components/analysis/LoadingSpinner";
@@ -33,6 +34,12 @@ const [error, setError] = useState("");
 
   setResults([]);
 
+  setError("");
+};
+const handleClearImages = () => {
+  setSelectedImages([]);
+  setPreviews([]);
+  setResults([]);
   setError("");
 };
 const handleAnalyze = async () => {
@@ -67,65 +74,52 @@ const handleAnalyze = async () => {
         subtitle="Upload a fabric image to classify the fabric and receive recycling recommendations."
       />
 
-      <div className="grid lg:grid-cols-2 gap-8">
+      <div className="grid lg:grid-cols-2 gap-8 text-left">
 
         {/* Left */}
 
         <div
           className="
-            bg-[var(--surface)]
-            rounded-xl
-            shadow
+            bg-surface
+            rounded-2xl
+            shadow-sm
             p-6
             border
+            border-border-custom
           "
-          style={{
-            borderColor: "var(--border)"
-          }}
         >
           <ImageUploader
               previews={previews}
               onChange={handleImageChange}
+              onClear={handleClearImages}
           />
           {error && (
-            <p className="text-red-600 mt-5">
+            <p className="text-sm font-semibold text-danger mt-5">
               {error}
             </p>
           )}
 
-          <button
+          <Button
             onClick={handleAnalyze}
-            disabled={loading}
-            className="
-              mt-6
-              w-full
-              py-3
-              rounded-xl
-              font-semibold
-              text-white
-              bg-green-600
-              hover:bg-green-700
-              transition
-              disabled:opacity-60
-            "
+            disabled={loading || selectedImages.length === 0}
+            loading={loading}
+            className="w-full mt-6 py-3.5 bg-gradient-to-r from-primary to-secondary hover:from-primary-light hover:to-primary text-white font-bold rounded-xl shadow-md shadow-primary/10 hover:shadow-primary/20 hover:scale-[1.01] active:scale-[0.99] transition-all"
           >
             Analyze Fabric
-          </button>
+          </Button>
         </div>
 
         {/* Right */}
 
         <div
           className="
-            bg-[var(--surface)]
-            rounded-xl
-            shadow
+            bg-surface
+            rounded-2xl
+            shadow-sm
             p-6
             border
+            border-border-custom
           "
-          style={{
-            borderColor: "var(--border)"
-          }}
         >
           {loading ? (
     <LoadingSpinner />

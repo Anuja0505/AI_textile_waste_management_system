@@ -5,32 +5,23 @@ function RecentActivity({ activities = [] }) {
     <div
       className="
         mt-8
-        bg-[var(--surface)]
+        bg-surface
         border
+        border-border-custom
         rounded-2xl
         p-6
+        shadow-sm
+        text-left
       "
-      style={{
-        borderColor: "var(--border)",
-      }}
     >
-      <h2
-        className="text-xl font-semibold mb-5"
-        style={{
-          color: "var(--text-primary)",
-        }}
-      >
+      <h2 className="text-lg font-bold text-text-primary mb-5">
         Recent Activity
       </h2>
 
       <div className="space-y-5">
 
         {activities.length === 0 ? (
-          <p
-            style={{
-              color: "var(--text-secondary)",
-            }}
-          >
+          <p className="text-text-secondary">
             No recent activity available.
           </p>
         ) : (
@@ -43,34 +34,22 @@ function RecentActivity({ activities = [] }) {
                 className="
                   p-2
                   rounded-full
-                  bg-[var(--background)]
+                  bg-slate-100
                 "
               >
                 <Clock
                   size={18}
-                  style={{
-                    color: "var(--primary)",
-                  }}
+                  className="text-primary"
                 />
               </div>
 
               <div>
 
-                <p
-                  className="font-medium"
-                  style={{
-                    color: "var(--text-primary)",
-                  }}
-                >
+                <p className="font-semibold text-text-primary text-sm">
                   {activity.title}
                 </p>
 
-                <p
-                  className="text-sm mt-1"
-                  style={{
-                    color: "var(--text-secondary)",
-                  }}
-                >
+                <p className="text-xs text-text-secondary mt-1 font-medium">
                   {activity.time}
                 </p>
 
